@@ -1,0 +1,967 @@
+/* ==========================================================================
+   1. ARCHITECTURAL DESIGN SYSTEM & FONTS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-main: radial-gradient(circle at top, #0b1329 0%, #030712 100%);
+    --card-bg: rgba(17, 24, 39, 0.6);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --glass-glow: rgba(56, 189, 248, 0.03);
+    
+    /* Cyber Threat Spectrum Colors */
+    --color-safe: #10b981;
+    --color-warning: #f59e0b;
+    --color-critical: #ef4444;
+    --color-info: #38bdf8;
+    
+    /* Text Hierarchy */
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+}
+
+/* Base Layout Wrapper */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    animation: dashboardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. DASHBOARD HEADER & SUB-ELEMENTS
+   ========================================================================== */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.dashboard-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-info);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-transform: uppercase;
+}
+
+.dashboard-header h1 i {
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    animation: pulseIcon 3s infinite ease-in-out;
+}
+
+.dashboard-header .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   3. MODERN GLASSMORPHISM DASHBOARD GRID
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Glassmorphic Container Standards */
+.dashboard-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(56, 189, 248, 0.1);
+}
+
+.dashboard-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 12px;
+}
+
+/* Badges */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.card-header h3 {
+    border: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+.live-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--color-critical);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    position: relative;
+    padding-left: 18px;
+}
+
+.live-badge::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--color-critical);
+    border-radius: 50%;
+    animation: indicatorBlink 1.5s infinite;
+}
+
+/* ==========================================================================
+   4. INTERACTIVE PASSWORD CONTAINER MODULES
+   ========================================================================== */
+.password-box {
+    display: flex;
+    background: #030712;
+    border: 2px solid rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-top: 15px;
+}
+
+.password-box:focus-within {
+    border-color: var(--color-info);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.password-box input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1.5px;
+}
+
+.password-box input::placeholder {
+    color: var(--text-muted);
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0;
+}
+
+.password-box button {
+    width: 54px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.password-box button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+/* ==========================================================================
+   5. SECURITY SCORE & RISK CARD SUBGRID
+   ========================================================================== */
+.metrics-subgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.metric-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 110px;
+    transition: all 0.3s ease;
+}
+
+.metric-card h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.metric-card .value-display {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.summary-score-card .value-display {
+    color: var(--color-safe);
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.risk-level-card {
+    transition: all 0.4s ease;
+}
+
+/* Dynamic State Classes for Risk Card UI mapping */
+.risk-state-low { background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.2); color: var(--color-safe); }
+.risk-state-medium { background: rgba(245, 158, 11, 0.06); border-color: rgba(245, 158, 11, 0.2); color: var(--color-warning); }
+.risk-state-high { background: rgba(239, 68, 68, 0.06); border-color: rgba(239, 68, 68, 0.2); color: var(--color-critical); }
+
+/* Secondary Text Metric Cards */
+.inline-stat-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 16px;
+    padding: 16px 20px;
+}
+
+.inline-stat-card .metric-icon {
+    font-size: 20px;
+    color: var(--color-info);
+    background: rgba(56, 189, 248, 0.08);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inline-stat-card p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   6. LINEAR PROGRESS LABELS & POLICIES
+   ========================================================================== */
+.meter-container {
+    margin: 20px 0 10px 0;
+}
+
+.meter {
+    width: 100%;
+    height: 6px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+#strength-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--color-critical);
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+}
+
+.meter-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#strength-text {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 12px;
+    color: #f3f4f6;
+    letter-spacing: 0.5px;
+}
+
+/* Policy Validations Architecture */
+.policy-checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.policy-checklist li {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: rgba(3, 7, 18, 0.2);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.01);
+    transition: all 0.3s ease;
+}
+
+.policy-checklist li.pass {
+    color: var(--color-safe);
+    background: rgba(16, 185, 129, 0.04);
+    border-color: rgba(16, 185, 129, 0.1);
+}
+
+.policy-checklist li.fail {
+    color: var(--color-critical);
+    background: rgba(239, 68, 68, 0.03);
+    border-color: rgba(239, 68, 68, 0.08);
+}
+
+.policy-checklist li i {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.policy-checklist li.pass i {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   7. CHARACTER SEPARATION COMPOSITION COUNTERS
+   ========================================================================== */
+.char-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.char-stat-box {
+    background: rgba(3, 7, 18, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.char-stat-box span {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.char-stat-box strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--color-info);
+}
+
+/* ==========================================================================
+   8. INTERACTIVE SYSTEM GENERATOR WORKSPACE & BUTTONS
+   ========================================================================== */
+.generator-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.generator-output-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+#generatedPassword {
+    width: 100%;
+    padding: 12px 16px;
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: var(--color-safe);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Advanced Buttons Structural Hierarchy */
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+}
+
+.btn-secondary {
+    padding: 0 22px;
+    border-radius: 10px;
+    background: #1f2937;
+    color: var(--text-primary);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.btn-secondary:hover {
+    background: #374151;
+}
+
+.btn-report {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-safe);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-report:hover {
+    background: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+/* ==========================================================================
+   9. INTERACTIVE CHART telemetry GRID LAYOUTS
+   ========================================================================== */
+.charts-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.chart-wrapper-box {
+    background: rgba(3, 7, 18, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.full-width-chart {
+    grid-column: 1 / -1;
+    min-height: 260px;
+}
+
+canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+/* ==========================================================================
+   10. SEQUENTIAL CRACK SIMULATION STREAM
+   ========================================================================== */
+.attack-simulation-card {
+    background: linear-gradient(to bottom, var(--card-bg), rgba(17, 24, 39, 0.75));
+}
+
+.simulation-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sim-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    background: rgba(3, 7, 18, 0.4);
+    border-left: 3px solid var(--text-muted);
+    border-radius: 0 10px 10px 0;
+    transition: all 0.4s ease;
+}
+
+.sim-row.active-processing {
+    border-left-color: var(--color-info);
+    background: rgba(56, 189, 248, 0.03);
+}
+
+.sim-row.breached {
+    border-left-color: var(--color-critical);
+    background: rgba(239, 68, 68, 0.04);
+}
+
+.sim-row.defended {
+    border-left-color: var(--color-safe);
+    background: rgba(16, 185, 129, 0.04);
+}
+
+.sim-label {
+    font-size: 13px;
+    color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sim-label i {
+    width: 16px;
+    color: var(--text-secondary);
+}
+
+.sim-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-pending { color: var(--text-muted); background: rgba(255,255,255,0.03); }
+.status-running { color: var(--color-info); background: rgba(56, 189, 248, 0.1); }
+.status-failed { color: var(--color-critical); background: rgba(239, 68, 68, 0.15); text-transform: uppercase; }
+.status-passed { color: var(--color-safe); background: rgba(16, 185, 129, 0.15); text-transform: uppercase; }
+
+.quantum-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.quantum-meta-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.quantum-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   11. HEURISTIC MATRIX THREAT PROFILE
+   ========================================================================== */
+.risk-matrix-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.risk-matrix-item {
+    background: rgba(3, 7, 18, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.risk-item-label {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.risk-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.badge-neutral { background: rgba(255,255,255,0.04); color: var(--text-muted); }
+.badge-threat { background: rgba(239, 68, 68, 0.15); color: var(--color-critical); border: 1px solid rgba(239, 68, 68, 0.2); }
+.badge-clear { background: rgba(16, 185, 129, 0.12); color: var(--color-safe); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+/* ==========================================================================
+   12. PIPELINE CHRONO EVALUATION TIMELINE
+   ========================================================================== */
+.analytics-timeline {
+    position: relative;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.analytics-timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.timeline-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0.3;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.timeline-node.complete {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+.node-marker {
+    position: absolute;
+    left: -20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1f2937;
+    border: 2px solid var(--text-muted);
+    transition: all 0.4s ease;
+    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+}
+
+.timeline-node.complete .node-marker {
+    background: var(--color-info);
+    border-color: #0b1329;
+    box-shadow: 0 0 10px var(--color-info);
+}
+
+.node-text {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.timeline-node.complete .node-text {
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   13. RECTANGULAR ADVISORY MITIGATION DECK
+   ========================================================================== */
+.recommendations-deck-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.placeholder-recommendation-card {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.recommend-card-item {
+    background: rgba(3, 7, 18, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    padding: 16px;
+    border-left: 4px solid var(--color-warning);
+    animation: itemSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.recommend-card-item.priority-high {
+    border-left-color: var(--color-critical);
+}
+
+.recommend-card-item.priority-medium {
+    border-left-color: var(--color-warning);
+}
+
+.recommend-card-item.priority-low {
+    border-left-color: var(--color-info);
+}
+
+.recommend-card-item.priority-excellent {
+    border-left-color: var(--color-safe);
+}
+
+.rec-meta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.rec-problem-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.rec-priority-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.priority-high .rec-priority-badge { background: rgba(239, 68, 68, 0.15); color: var(--color-critical); }
+.priority-medium .rec-priority-badge { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
+.priority-low .rec-priority-badge { background: rgba(56, 189, 248, 0.15); color: var(--color-info); }
+.priority-excellent .rec-priority-badge { background: rgba(16, 185, 129, 0.15); color: var(--color-safe); }
+
+.rec-danger-desc {
+    font-size: 12px;
+    color: rgba(239, 68, 68, 0.8);
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.rec-solution-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    background: rgba(0,0,0,0.2);
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   14. COMPARATIVE TESTING WORKSPACE MODULE
+   ========================================================================== */
+.comparison-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.comp-input-column {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.comp-input-column label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.comp-input-field {
+    width: 100%;
+    padding: 12px 14px;
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+.comp-input-field:focus {
+    border-color: var(--color-info);
+}
+
+.btn-comparison-trigger {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--color-info);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.btn-comparison-trigger:hover {
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.comparison-results-matrix {
+    margin-top: 18px;
+    background: rgba(3, 7, 18, 0.4);
+    border-radius: 12px;
+    padding: 4px;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease;
+}
+
+.comparison-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.comparison-data-table th, 
+.comparison-data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.comparison-data-table th {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.comparison-data-table td {
+    color: #fff;
+}
+
+.comparison-data-table td:first-child {
+    color: var(--text-secondary);
+}
+
+.winner-highlight-row td {
+    background: rgba(16, 185, 129, 0.05);
+    color: var(--color-safe) !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==========================================================================
+   15. HARDWARE SYSTEM KEYFRAME MICRO-ANIMATIONS
+   ========================================================================== */
+@keyframes dashboardFadeIn {
+    from { opacity: 0; transform: scale(0.99) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes itemSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes indicatorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes pulseIcon {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* ==========================================================================
+   16. ARCHITECTURAL RESPONSIVE SCALING LAYOUT
+   ========================================================================== */
+@media (max-width: 1150px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .charts-layout-grid {
+        grid-template-columns: 1fr;
+    }
+    .char-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .comparison-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Report Printing Specific Styles adjustments to prevent graph clip */
+@media print {
+    body { background: white; color: black; }
+    .dashboard-card { background: transparent; border: 1px solid #ccc; box-shadow: none; color: black; }
+}

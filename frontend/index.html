@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Cybersecurity Password Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-wrapper" id="dashboard-print-area">
+        
+        <header class="dashboard-header">
+            <h1><i class="fa-solid fa-shield-halved"></i> VAULTTECH PASSWORD INTELLIGENCE DASHBOARD</h1>
+            <p class="subtitle">Client-Side Cryptographic Strength & Threat Vector Intelligence Analysis Engine</p>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <div class="grid-column left-column">
+                
+                <section class="dashboard-card primary-input-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-key"></i> Target Authentication Token</h3>
+                        <span class="badge live-badge">LIVE MONITORING</span>
+                    </div>
+                    <div class="password-box">
+                        <input type="password" id="password" placeholder="Enter target security token for deep analysis...">
+                        <button id="togglePassword" title="Toggle Visibility">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="meter-container">
+                        <div class="meter">
+                            <div id="strength-bar"></div>
+                        </div>
+                        <div class="meter-labels">
+                            <span>Critical Risk</span>
+                            <span>Elevated Vulnerability</span>
+                            <span>Resilient Zone</span>
+                        </div>
+                    </div>
+                    <p id="strength-text">Strength Metric: Operational Standby</p>
+                </section>
+
+                <div class="metrics-subgrid">
+                    <div class="metric-card summary-score-card">
+                        <h4>Security Score</h4>
+                        <div class="value-display" id="score">0 / 100</div>
+                    </div>
+                    <div class="metric-card risk-level-card" id="risk-card-element">
+                        <h4>Risk Assessment</h4>
+                        <div class="value-display" id="risk-level-text">UNDETERMINED</div>
+                    </div>
+                </div>
+
+                <div class="metrics-subgrid text-metrics-subgrid">
+                    <div class="metric-card inline-stat-card">
+                        <i class="fa-solid fa-bolt metric-icon"></i>
+                        <div>
+                            <h4>Entropy Level</h4>
+                            <p id="entropy">0.00 bits</p>
+                        </div>
+                    </div>
+                    <div class="metric-card inline-stat-card">
+                        <i class="fa-solid fa-hourglass-start metric-icon"></i>
+                        <div>
+                            <h4>Estimated Time to Crack</h4>
+                            <p id="crack-time">Unknown</p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="dashboard-card checklist-card">
+                    <h3><i class="fa-solid fa-list-check"></i> Standard Architectural Policies</h3>
+                    <ul class="policy-checklist">
+                        <li id="length"><i class="fa-solid fa-circle-minus status-icon"></i> Minimum 12 Characters</li>
+                        <li id="uppercase"><i class="fa-solid fa-circle-minus status-icon"></i> Uppercase Letter</li>
+                        <li id="lowercase"><i class="fa-solid fa-circle-minus status-icon"></i> Lowercase Letter</li>
+                        <li id="number"><i class="fa-solid fa-circle-minus status-icon"></i> Numeric Digit</li>
+                        <li id="symbol"><i class="fa-solid fa-circle-minus status-icon"></i> Special Character</li>
+                        <li id="repeat"><i class="fa-solid fa-circle-minus status-icon"></i> Structural Uniqueness Pattern</li>
+                        <li id="common"><i class="fa-solid fa-circle-minus status-icon"></i> Global Breach Ledger Exclusion</li>
+                    </ul>
+                </section>
+
+                <section class="dashboard-card character-stats-card">
+                    <h3><i class="fa-solid fa-chart-simple"></i> Composition Metrics</h3>
+                    <div class="char-stats-grid">
+                        <div class="char-stat-box"><span>Uppercase</span><strong id="stat-upper">0</strong></div>
+                        <div class="char-stat-box"><span>Lowercase</span><strong id="stat-lower">0</strong></div>
+                        <div class="char-stat-box"><span>Numbers</span><strong id="stat-numbers">0</strong></div>
+                        <div class="char-stat-box"><span>Symbols</span><strong id="stat-symbols">0</strong></div>
+                        <div class="char-stat-box"><span>Unique</span><strong id="stat-unique">0</strong></div>
+                        <div class="char-stat-box"><span>Repeated</span><strong id="stat-repeated">0</strong></div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card utility-generator-card">
+                    <h3><i class="fa-solid fa-gears"></i> Secure Sandbox Token Generator</h3>
+                    <div class="generator-workspace">
+                        <button id="generate" class="btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Synthesize Entropy-Rich Token</button>
+                        <div class="generator-output-row">
+                            <input type="text" id="generatedPassword" readonly placeholder="Synthesized output matrix...">
+                            <button id="copy" class="btn-secondary">Copy</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card reporting-actions-card">
+                    <button id="downloadReportBtn" class="btn-report"><i class="fa-solid fa-file-pdf"></i> Export Cryptographic Intelligence Report (PDF)</button>
+                </section>
+            </div>
+
+            <div class="grid-column right-column">
+                
+                <section class="dashboard-card charts-container-card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Visual Cryptographic Telemetry</h3>
+                    <div class="charts-layout-grid">
+                        <div class="chart-wrapper-box full-width-chart">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper-box">
+                            <canvas id="gaugeChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper-box">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card attack-simulation-card">
+                    <h3><i class="fa-solid fa-terminal"></i> Adversarial Penetration Simulation Vectors</h3>
+                    <div class="simulation-stream" id="simulation-panel">
+                        <div class="sim-row" data-vector="dictionary">
+                            <span class="sim-label"><i class="fa-solid fa-book-dead"></i> Dictionary Attack Vector:</span>
+                            <span class="sim-status status-pending">STANDBY</span>
+                        </div>
+                        <div class="sim-row" data-vector="bruteforce">
+                            <span class="sim-label"><i class="fa-solid fa-cubes"></i> Brute Force Iteration Matrix:</span>
+                            <span class="sim-status status-pending">STANDBY</span>
+                        </div>
+                        <div class="sim-row" data-vector="rainbow">
+                            <span class="sim-label"><i class="fa-solid fa-rainbow"></i> Rainbow Table Pre-computed Match:</span>
+                            <span class="sim-status status-pending">STANDBY</span>
+                        </div>
+                        <div class="sim-row" data-vector="gpu">
+                            <span class="sim-label"><i class="fa-solid fa-microchip"></i> High-Throughput Cluster (GPU Parallel):</span>
+                            <span class="sim-status status-pending">STANDBY</span>
+                        </div>
+                        <div class="sim-row" data-vector="ai">
+                            <span class="sim-label"><i class="fa-solid fa-brain"></i> Neural Network Guessing Engine:</span>
+                            <span class="sim-status status-pending">STANDBY</span>
+                        </div>
+                        <div class="sim-row quantum-row" data-vector="quantum">
+                            <span class="sim-label"><i class="fa-solid fa-atom"></i> Post-Quantum Cryptanalysis Assessment:</span>
+                            <div class="quantum-meta-display">
+                                <span class="sim-status status-pending">STANDBY</span>
+                                <small class="quantum-time" id="quantum-survival-text">Survival: Indeterminate</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card risk-telemetry-card">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Threat Vulnerability Intelligence Profile</h3>
+                    <div class="risk-matrix-grid">
+                        <div class="risk-matrix-item" id="heuristic-credential-stuffing">
+                            <span class="risk-item-label">Credential Stuffing Profile</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                        <div class="risk-matrix-item" id="heuristic-dictionary-match">
+                            <span class="risk-item-label">Dictionary Root Substring Match</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                        <div class="risk-matrix-item" id="heuristic-alphabet-sequence">
+                            <span class="risk-item-label">Keyboard Alphabet Sequence</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                        <div class="risk-matrix-item" id="heuristic-number-sequence">
+                            <span class="risk-item-label">Sequential Number Tracking</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                        <div class="risk-matrix-item" id="heuristic-keyboard-pattern">
+                            <span class="risk-item-label">Horizontal Row Pattern Detection</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                        <div class="risk-matrix-item" id="heuristic-reuse-risk">
+                            <span class="risk-item-label">General Token Structural Reuse Risk</span>
+                            <span class="risk-badge badge-neutral">STANDBY</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card telemetry-timeline-card">
+                    <h3><i class="fa-solid fa-timeline"></i> Pipeline Pipeline Evaluation Logs</h3>
+                    <div class="analytics-timeline" id="pipeline-timeline">
+                        <div class="timeline-node" data-step="input"><div class="node-marker"></div><span class="node-text">Ingesting Authentication Token Stream</span></div>
+                        <div class="timeline-node" data-step="backend"><div class="node-marker"></div><span class="node-text">Querying Remote Core Analysis Pipeline</span></div>
+                        <div class="timeline-node" data-step="entropy"><div class="node-marker"></div><span class="node-text">Computing Context-Free Shannon Entropy</span></div>
+                        <div class="timeline-node" data-step="patterns"><div class="node-marker"></div><span class="node-text">Running Heuristic Spatial Structural Scans</span></div>
+                        <div class="timeline-node" data-step="dictionary"><div class="node-marker"></div><span class="node-text">Executing Local Blacklist Breach Inspection</span></div>
+                        <div class="timeline-node" data-step="score"><div class="node-marker"></div><span class="node-text">Compiling Final Cryptographic Grading Index</span></div>
+                        <div class="timeline-node" data-step="recommendations"><div class="node-marker"></div><span class="node-text">Synthesizing Mitigating Security Directives</span></div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card recommendations-panel-card">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Actionable Mitigation Controls</h3>
+                    <div class="recommendations-deck-layout" id="recommend-list">
+                        <div class="placeholder-recommendation-card">
+                            <p>Awaiting security data feed input to activate tactical advisory matrix card layout engine...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card comparison-module-card">
+                    <h3><i class="fa-solid fa-code-compare"></i> Comparative Cryptographic Evaluation Workspace</h3>
+                    <div class="comparison-grid-layout">
+                        <div class="comp-input-column">
+                            <label for="comp-pass-a">Security Token Alpha</label>
+                            <input type="password" id="comp-pass-a" class="comp-input-field" placeholder="Enter password text A...">
+                        </div>
+                        <div class="comp-input-column">
+                            <label for="comp-pass-b">Security Token Beta</label>
+                            <input type="password" id="comp-pass-b" class="comp-input-field" placeholder="Enter password text B...">
+                        </div>
+                    </div>
+                    <button id="executeComparisonBtn" class="btn-comparison-trigger"><i class="fa-solid fa-bolt-lightning"></i> Compare Target Formulations</button>
+                    
+                    <div class="comparison-results-matrix" id="comparison-display-panel" style="display: none;">
+                        <table class="comparison-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Security Metrics Telemetry</th>
+                                    <th>Token Alpha Matrix</th>
+                                    <th>Token Beta Matrix</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Cryptographic Score</strong></td>
+                                    <td id="comp-score-a">0 / 100</td>
+                                    <td id="comp-score-b">0 / 100</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Shannon Entropy</strong></td>
+                                    <td id="comp-entropy-a">0.00 bits</td>
+                                    <td id="comp-entropy-b">0.00 bits</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Strength Tier Assignment</strong></td>
+                                    <td id="comp-strength-a">-</td>
+                                    <td id="comp-strength-b">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Risk Category Profile</strong></td>
+                                    <td id="comp-risk-a">-</td>
+                                    <td id="comp-risk-b">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Algorithmic Crack Horizon</strong></td>
+                                    <td id="comp-crack-a">-</td>
+                                    <td id="comp-crack-b">-</td>
+                                </tr>
+                                <tr class="winner-highlight-row">
+                                    <td><strong>Architectural Dominance Award</strong></td>
+                                    <td colspan="2" id="comp-winner-verdict">Awaiting input execution criteria token array evaluation...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
